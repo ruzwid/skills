@@ -3,7 +3,7 @@
 One section per group. Inside today's report it goes under the group's section, before **Recommendation**, as `#### Live check`. In `$LIVE/<group>/results.md` it starts with the group heading from the report (or `### <TICKET> — <short description>` if the group isn't in it).
 
 ```
-#### Live check  2 pass · 1 fail · 1 blocked
+#### Live check  3 pass · 1 fail · 1 blocked
 
 _Ran dashboard#3982 in review-tool on 2026-11-27 (entry PR; dashboard, dashboard-api and retrieval-engine-v2 up; retrieval-engine-v2 started by hand per the PR's setup)._
 
@@ -13,6 +13,7 @@ _Ran dashboard#3982 in review-tool on 2026-11-27 (entry PR; dashboard, dashboard
 | 2 | Tag picker filters sources | PR step 9 | globex.root | only Fans sources | 3 rows, all tagged Fans | ✅ PASS |
 | 3 | Other org's tag id in `tagIds` | Finding: no org check | acme.member | 400 | 200, 2 Globex sources | 🔴 FAIL · reproduced |
 | 4 | Flag off | Regression | client_user | no Tags button | — | ⛔ BLOCKED: flag forced on in growthbook.js |
+| 5 | Answer cites only tagged sources | AC 3 | globex.root | citations all tagged Fans | 2 citations, both tagged Fans | ✅ PASS |
 
 **Failures**
 - **3**: `POST /sources/retrieve` with a Globex tag id as Acme returned 200 and two Globex sources. Cause: [`retrieval-engine-v2/app/tag_scope.py:41`](https://github.com/bounceinsights/retrieval-engine-v2/blob/<full-head-sha>/app/tag_scope.py#L40-L42) checks the tag exists but not its `orgId`. Video: `3-other-org-tag.webm`.
@@ -24,6 +25,7 @@ Videos: `~/review/.code-review/live/2026-11-27/BOUN-12045/`
 ```
 
 - The heading counts add up to the rows. Count `UNVERIFIED` as its own term when there is one.
+- Source values: `PR step <n>`, `Finding: <short>`, `AC <n>` (its number in the group's criteria list), `Regression`, `Break it`.
 - Result values: `✅ PASS`, `🔴 FAIL`, `⛔ BLOCKED: <why>`, `❔ UNVERIFIED`. Finding checks add `· reproduced` or `· not reproduced`.
 - Actual quotes what you saw, briefly. It's never "works" or "as expected".
 - Omit empty **Failures** / **Blocked** lists. Give each failure the request, the response, the cause anchored with the full head SHA, and the video file name.

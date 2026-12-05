@@ -37,6 +37,11 @@ Keep 80+. A 50–79 finding is kept only as a **question** whose answer would se
 - **nit**: everything else worth saying. Author's discretion. Prefix with "Nit:" when posting.
 - **question**: correctness depends on information only the author has. Ask it. Don't promote a guess to blocking, and don't drop the uncertainty.
 
+Acceptance criteria:
+- A partial or missing criterion of the ticket itself is **blocking**: the group doesn't deliver what was asked. If the PR body, a comment or the ticket says it lands elsewhere, don't raise it; the criteria list says where. If other code might already do it and you can't tell, ask a **question**.
+- Anchor it where it would go: the handler, component or test file the criterion needs.
+- A parent criterion is a finding only when the diff contradicts it (blocking). Never for being unmet.
+
 ## Do not flag
 
 - Anything the formatter, linter or typechecker catches **in the TypeScript repos**. The JavaScript frontends have no typechecker, so name and shape mismatches there are real findings.
