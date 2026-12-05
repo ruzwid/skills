@@ -49,7 +49,13 @@ gh pr view <n> -R bounceinsights/<repo> \
 ```
 
 - **Groups**: PRs sharing a `[BOUN-XXXXX]` title code are one feature, reviewed together across repos. No code means its own group, `<repo>#<n>`. Never drop a PR silently.
-- **Intent**: read the body for intent, then put it aside; long bodies are usually testing guides. If `jira issue view BOUN-XXXXX --plain` works, read the ticket summary and description too. It is the spec the diff is checked against.
+- **Intent**: read the body for intent, then put it aside; long bodies are usually testing guides. The ticket is the spec the diff is checked against. If `jira` works, read the ticket and its parent, one level up only:
+  ```bash
+  jira issue view BOUN-XXXXX --plain
+  PARENT=$(jira issue view BOUN-XXXXX --raw | jq -r '.fields.parent.key // empty')
+  [ -n "$PARENT" ] && jira issue view "$PARENT" --plain
+  ```
+  Copy each **Acceptance criteria** list (a heading in the description) into the group's notes file word for word, numbered. Step 5 checks every criterion of the ticket itself. The parent's criteria are context: a child ticket usually delivers one slice of its parent, so keep only the ones this ticket or diff touches. With no ticket code, a failing `jira`, or no criteria heading, review against the summary and description as before and say so under Coverage gaps.
 - **Reviewers**: say who else is asked or has reviewed only from `reviewRequests` and `latestReviews`. Never infer a name from the author, the ticket or the repo.
 - **Stacks**: a `baseRefName` that isn't the repo's default branch means stacked. Diff against `baseRefName` so only this PR's changes are reviewed. Resolve the parent with `gh pr list -R bounceinsights/<repo> --head <baseRefName> --state all --json number,state`. If the base ref can't be fetched, mark the PR "not reviewed: base unresolvable"; never fall back to the default branch.
 - **Referenced PRs** that didn't request my review are context only: name them in the group's **Not reviewed (not requested)** line.
