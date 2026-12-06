@@ -58,9 +58,10 @@ For each group, before starting its environment:
 
 1. **Entry PR**: the group's PR whose body has `**Repository to Pull From:**` entries; that's the one review-tool starts. If several do, use the one with the most entries. If none do, mark the group `BLOCKED: no review-tool body` and move on.
 2. **Read** each PR's body, its diff (`gh pr diff`), and the group's section in today's report, if there is one.
-3. **Build the check list** from four sources, labelled by source. Aim for 3–8 checks, fewer for a small change. Every check must be able to change the verdict; drop any that can't:
+3. **Build the check list** from five sources, labelled by source. Aim for 3–8 checks, fewer for a small change. Every check must be able to change the verdict; drop any that can't:
    - **PR step**: each Functionality Review step after setup. Steps are often short and generic; make each one concrete from the diff (which button, which expected text or response).
    - **Finding**: each blocking finding, question, or nit the UI or API can trigger, from the code review. The check tries to reproduce it.
+   - **AC**: acceptance criteria from the group's **Acceptance criteria** list that a user can see in the UI or API and no PR step already covers. Start with the ➖ ones, which the code review couldn't settle. Skip process criteria (merged, tried by Product). If the group isn't in the report, or its section has no criteria list (an unchanged section copied from an older report, or Jira failed during the review), read the ticket's criteria with `jira issue view <TICKET> --plain`.
    - **Regression**: 0–2 existing flows, only when the diff touches shared code.
    - **Break it**: 1–3 attempts of your own, from the diff. Pick what the change makes likely: empty, long or odd input, double submit, back button or reload mid-flow, a second tab, another persona or org, the feature flag off.
 4. **Personas**: for each check, who runs it (`references/checks.md`).
