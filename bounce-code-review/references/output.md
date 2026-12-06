@@ -9,7 +9,9 @@
 
 The requested and mine counts come from `queue.jsonl` and include unchanged and skipped PRs. If mine is above 0, at least one `(mine)` group, Unchanged section or Coverage gaps line must name them.
 
-## One section per group, worst verdict first
+## One section per group
+
+Groups other people authored come first, then my `(mine)` groups. Within each part, worst verdict first.
 
 Heading: `### <TICKET> — <short description>  <verdict>`. Write the description yourself in about six words, from the diff, not the PR title. Add `(mine)` after the description for groups I authored.
 
@@ -61,9 +63,9 @@ Findings tags, at the end of the finding: `_(still open since 2026-10-28)_` for 
 - Link each location to GitHub with the **full head SHA** and a line range with one line of context either side.
 - End every reviewed group with **Live check:** `worth it` or `not needed`, plus one short reason. Worth it means a user-facing flow changed, or a finding can be triggered from the UI or API. Not needed means config, copy, types, backend-only refactors, or anything the diff and tests already settle. bounce-live-review adds its own `#### Live check` section later.
 - Omit empty Blocking / Nits / Questions headings. Mark drafts `_draft_`.
-- **Acceptance criteria** keep the ticket's numbering. Statuses: ✅ met (with its anchor), 🟡 partial, ❌ missing, ➖ not in the diff, and for parent criteria ⛔ contradicted. Every 🟡, ❌ and ⛔ points at its finding (`See Blocking.`) or says where it lands (`lands in BOUN-11320`). The list never sets a verdict; the findings do.
+- **Acceptance criteria** keep the ticket's numbering. Statuses: ✅ met (with its anchor), 🟡 partial, ❌ missing, ➖ not in the diff, and for parent criteria ⛔ contradicted. On the ticket's own list, every 🟡 and ❌ points at its finding (`See Blocking.`) or says where it lands (`lands in BOUN-11320`). On the parent list, 🟡 says what this group delivers and what's left, with no finding; ⛔ points at its finding. The list never sets a verdict; the findings do.
 - Omit **Parent criteria** when the group touches none of them, and both lists when the ticket has no criteria (say why under Coverage gaps). Unchanged sections copied from before this existed have no lists; that's expected.
-- A single PR with no findings: the table plus **What it does** and "No findings."
+- A single PR with no findings: the table, **What it does**, the criteria lists if there are any, and "No findings."
 - The **Not reviewed (not requested)** line goes directly under the table and only ever names a PR outside the table, so nobody reads it as "a requested PR was skipped".
 
 ## Verdicts: derive them, don't judge them
@@ -76,7 +78,7 @@ Findings tags, at the end of the finding: `_(still open since 2026-10-28)_` for 
 
 ## Unchanged since last review
 
-Each unchanged group's section, copied verbatim from the latest report: same heading, table, findings and recommendation. Add one line directly under the heading:
+Each unchanged group's section, copied verbatim from the latest report, in the same order as the groups above (mine last): same heading, table, findings and recommendation. Add one line directly under the heading:
 
 `_No new commits since the review on 2026-10-20._`
 
