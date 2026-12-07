@@ -1,0 +1,53 @@
+{
+  "skill_name": "isoline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want a little isometric line illustration for the empty state of the 'Waiting on your review' section on my PRs page (it currently just says 'Nothing waiting on you.'). Dark app, quiet style like Linear's empty states. Give me a React component I can drop in, plus a preview.",
+      "expected_output": "A calm isometric stroke-only figure about PR review being clear, as preview.svg (dark) and a TSX component that inherits currentColor.",
+      "files": [],
+      "assertions": [
+        "preview.svg is valid SVG",
+        "Has a usable output that inherits colour (currentColor)",
+        "No text elements in the drawing",
+        "No gradients, filters or drop shadows",
+        "One stroke weight (at most 2 distinct stroke widths)",
+        "At least 70% of straight edges sit at isometric angles (30/90/150 degrees)",
+        "Solids are filled to hide the lines behind them",
+        "notes.md weighs at least 3 concepts"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "make an empty state illustration for 'Your open PRs' when I have none open. isometric, line art, should work in light and dark theme. react component + preview svg",
+      "expected_output": "An isometric line figure suggesting no open pull requests, theme-agnostic component, preview.svg.",
+      "files": [],
+      "assertions": [
+        "preview.svg is valid SVG",
+        "Has a usable output that inherits colour (currentColor)",
+        "No text elements in the drawing",
+        "No gradients, filters or drop shadows",
+        "One stroke weight (at most 2 distinct stroke widths)",
+        "At least 70% of straight edges sit at isometric angles (30/90/150 degrees)",
+        "Solids are filled to hide the lines behind them",
+        "notes.md weighs at least 3 concepts"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Need a small spot illustration for an onboarding card that says 'Connect your calendar'. Line-art isometric, around 160px wide, light background. Output an SVG I can use directly and a preview.",
+      "expected_output": "An isometric line figure about connecting a calendar, light preview, standalone SVG that inherits colour.",
+      "files": [],
+      "assertions": [
+        "preview.svg is valid SVG",
+        "Has a usable output that inherits colour (currentColor)",
+        "No text elements in the drawing",
+        "No gradients, filters or drop shadows",
+        "One stroke weight (at most 2 distinct stroke widths)",
+        "At least 70% of straight edges sit at isometric angles (30/90/150 degrees)",
+        "Solids are filled to hide the lines behind them",
+        "notes.md weighs at least 3 concepts"
+      ]
+    }
+  ]
+}
